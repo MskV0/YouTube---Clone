@@ -1,0 +1,447 @@
+.video-player-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.video-container {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #000;
+}
+
+.video-element {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.video-info {
+  padding: 24px;
+}
+
+.video-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #0f0f0f;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+.video-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.stats-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #606060;
+  font-size: 14px;
+}
+
+.stats-left span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stats-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid #e0e0e0;
+  background: #fff;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-button:hover {
+  background: #f5f5f5;
+}
+
+.action-button.like:hover {
+  background: #e8f5e8;
+  border-color: #4caf50;
+}
+
+.action-button.dislike:hover {
+  background: #ffeaea;
+  border-color: #f44336;
+}
+
+.video-description {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.channel-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.channel-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.2s;
+}
+
+.channel-link:hover {
+  opacity: 0.8;
+}
+
+.channel-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.channel-details h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #0f0f0f;
+  margin-bottom: 4px;
+}
+
+.subscriber-count {
+  font-size: 14px;
+  color: #606060;
+}
+
+.description-text {
+  background: #f9f9f9;
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 4px solid #ff0000;
+}
+
+.description-text p {
+  color: #0f0f0f;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.comments-section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.comments-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0f0f0f;
+  margin-bottom: 20px;
+}
+
+.add-comment-form {
+  margin-bottom: 24px;
+}
+
+.comment-input-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+  border-radius: 24px;
+  background: #f9f9f9;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.comment-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  color: #0f0f0f;
+}
+
+.comment-input::placeholder {
+  color: #606060;
+}
+
+.send-button {
+  background: #ff0000;
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.send-button:hover {
+  background: #cc0000;
+}
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.comment-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.comment-item:last-child {
+  border-bottom: none;
+}
+
+.comment-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.comment-content {
+  flex: 1;
+  position: relative;
+}
+
+.comment-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.comment-author {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f0f0f;
+}
+
+.comment-date {
+  font-size: 12px;
+  color: #606060;
+}
+
+.comment-text {
+  font-size: 14px;
+  color: #0f0f0f;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.comment-actions {
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.comment-item:hover .comment-actions {
+  opacity: 1;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  padding: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #606060;
+  transition: all 0.2s;
+}
+
+.action-btn:hover {
+  background: #f5f5f5;
+}
+
+.action-btn.edit:hover {
+  color: #2196f3;
+}
+
+.action-btn.delete:hover {
+  color: #f44336;
+}
+
+.edit-comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.edit-input {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+.edit-input:focus {
+  border-color: #ff0000;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.save-button,
+.cancel-button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.save-button {
+  background: #ff0000;
+  color: white;
+}
+
+.save-button:hover {
+  background: #cc0000;
+}
+
+.cancel-button {
+  background: #f5f5f5;
+  color: #606060;
+}
+
+.cancel-button:hover {
+  background: #e0e0e0;
+}
+
+.no-comments {
+  text-align: center;
+  color: #606060;
+  font-style: italic;
+  padding: 40px 20px;
+}
+
+.back-button {
+  display: inline-block;
+  background: #ff0000;
+  color: white;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 20px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.back-button:hover {
+  background: #cc0000;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .video-player-page {
+    padding: 16px;
+    gap: 16px;
+  }
+  
+  .video-info {
+    padding: 16px;
+  }
+  
+  .video-title {
+    font-size: 20px;
+  }
+  
+  .video-stats {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .stats-right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  
+  .comments-section {
+    padding: 16px;
+  }
+  
+  .comments-title {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-player-page {
+    padding: 12px;
+  }
+  
+  .video-info {
+    padding: 12px;
+  }
+  
+  .video-title {
+    font-size: 18px;
+  }
+  
+  .action-button {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  
+  .comments-section {
+    padding: 12px;
+  }
+  
+  .comment-input-container {
+    padding: 8px;
+  }
+  
+  .comment-input {
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+}
+

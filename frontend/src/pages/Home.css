@@ -1,0 +1,134 @@
+.home {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.home-header {
+  margin-bottom: 24px;
+}
+
+.home-title,
+.search-results-title,
+.category-title {
+  font-size: 24px;
+  font-weight: 500;
+  color: #0f0f0f;
+  margin-bottom: 8px;
+}
+
+.search-results-title {
+  color: #606060;
+}
+
+.category-title {
+  color: #ff0000;
+}
+
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.no-videos {
+  text-align: center;
+  padding: 60px 20px;
+  color: #606060;
+}
+
+.no-videos h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+  color: #0f0f0f;
+}
+
+.no-videos p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.load-more-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.load-more-button {
+  background: #ff0000;
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.load-more-button:hover:not(:disabled) {
+  background: #cc0000;
+  transform: translateY(-1px);
+}
+
+.load-more-button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .videos-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-header {
+    margin-bottom: 20px;
+  }
+  
+  .home-title,
+  .search-results-title,
+  .category-title {
+    font-size: 20px;
+  }
+  
+  .videos-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+  }
+  
+  .no-videos {
+    padding: 40px 16px;
+  }
+  
+  .no-videos h2 {
+    font-size: 20px;
+  }
+  
+  .no-videos p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .videos-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .home-title,
+  .search-results-title,
+  .category-title {
+    font-size: 18px;
+  }
+  
+  .load-more-button {
+    padding: 10px 24px;
+    font-size: 13px;
+  }
+}
+
