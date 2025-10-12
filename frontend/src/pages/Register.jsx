@@ -62,13 +62,14 @@ const Register = () => {
       email: formData.email,
       password: formData.password,
     });
-    
+
     if (result.success) {
       navigate('/');
     } else {
-      setError(result.message);
+      // If backend returned multiple errors, they'll be joined by '; '
+      setError(result.message || 'Registration failed');
     }
-    
+
     setLoading(false);
   };
 

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useLocation, NavLink } from 'react-router-dom';
 import { 
   Home, 
   TrendingUp, 
@@ -41,10 +41,15 @@ const Sidebar = () => {
 
   const handleCategoryClick = (categoryId) => {
     setActiveFilter(categoryId);
-    // Navigate to home with category filter
-    const url = categoryId === 'All' ? '/' : `/?category=${categoryId}`;
-    window.location.href = url;
+    // NavLink will handle navigation; this keeps active state in sync
   };
+
+  // Sync activeFilter with query param
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const cat = params.get('category') || 'All';
+    setActiveFilter(cat);
+  }, [location.search]);
 
   // Don't show sidebar on login/register pages
   if (location.pathname === '/login' || location.pathname === '/register') {
@@ -58,14 +63,15 @@ const Sidebar = () => {
           {categories.map((category) => {
             const IconComponent = category.icon;
             return (
-              <button
+              <NavLink
                 key={category.id}
-                className={`sidebar-item ${activeFilter === category.id ? 'active' : ''}`}
+                to={category.id === 'All' ? '/' : `/?category=${category.id}`}
+                className={({ isActive }) => `sidebar-item ${isActive ? 'active' : ''}`}
                 onClick={() => handleCategoryClick(category.id)}
               >
                 <IconComponent size={20} />
                 <span className="sidebar-item-text">{category.name}</span>
-              </button>
+              </NavLink>
             );
           })}
         </nav>

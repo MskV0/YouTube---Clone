@@ -1,15 +1,32 @@
 .video-card {
-  background: #fff;
+  background: var(--card-bg, #fff);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   transition: all 0.3s ease;
   cursor: pointer;
+  color: var(--text, #0f0f0f);
 }
 
-.video-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+/* Glow only when container has .glow-on-hover */
+.video-card.glow-on-hover:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), 0 0 18px rgba(255, 0, 102, 0.06);
+}
+
+/* Glow effect for dark theme */
+/* Dark theme: use light/soft gradient glow for contrast on dark background */
+body.dark .video-card.glow-on-hover:hover {
+  box-shadow: 0 12px 48px rgba(255,255,255,0.04),
+              0 0 26px var(--glow-2),
+              0 0 40px var(--glow-1);
+}
+
+/* Light theme: use darker subtle gradient glow for contrast on light background */
+body.light .video-card.glow-on-hover:hover {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12),
+              0 0 18px var(--glow-1),
+              0 0 36px var(--glow-2);
 }
 
 .video-link {
@@ -29,6 +46,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
   transition: transform 0.3s ease;
 }
 
@@ -52,9 +70,10 @@
 }
 
 .video-info {
-  padding: 16px;
+  padding: 12px 14px;
   display: flex;
   gap: 12px;
+  background: transparent;
 }
 
 .channel-link {
@@ -83,11 +102,12 @@
 .video-title {
   font-size: 16px;
   font-weight: 500;
-  color: #0f0f0f;
+  color: var(--text, #0f0f0f);
   line-height: 1.4;
   margin-bottom: 8px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -106,7 +126,8 @@
   color: #606060;
   margin-bottom: 8px;
   display: -webkit-box;
-  -webkit-line-clamp: 1;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   text-overflow: ellipsis;

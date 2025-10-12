@@ -224,8 +224,15 @@ export const deleteChannel = async (req, res) => {
 export const subscribeToChannel = async (req, res) => {
   try {
     const { id } = req.params;
+    
+    // Debug logging
+    console.log('Subscribe request - Channel ID:', id, 'Type:', typeof id);
+    console.log('User ID:', req.user?._id, 'Type:', typeof req.user?._id);
 
-    const channel = await Channel.findById(id);
+    // Ensure id is a string
+    const channelId = String(id);
+    
+    const channel = await Channel.findById(channelId);
     if (!channel) {
       return res.status(404).json({
         success: false,
@@ -258,6 +265,15 @@ export const subscribeToChannel = async (req, res) => {
     });
   } catch (error) {
     console.error('Subscribe error:', error);
+    
+    // Handle specific MongoDB errors
+    if (error.name === 'CastError') {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid channel ID format'
+      });
+    }
+    
     res.status(500).json({
       success: false,
       message: 'Server error'

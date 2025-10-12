@@ -109,7 +109,7 @@ export const updateComment = async (req, res) => {
     }
 
     // Check ownership
-    if (comment.userId.toString() !== req.user._id.toString()) {
+    if (comment.userId?._id.toString() !== req.user._id.toString()) {
       return res.status(403).json({
         success: false,
         message: 'You can only edit your own comments'
@@ -153,7 +153,7 @@ export const deleteComment = async (req, res) => {
     }
 
     // Check ownership
-    if (comment.userId.toString() !== req.user._id.toString()) {
+    if (comment.userId?._id.toString() !== req.user._id.toString()) {
       return res.status(403).json({
         success: false,
         message: 'You can only delete your own comments'

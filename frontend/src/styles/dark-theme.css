@@ -1,0 +1,239 @@
+/* Comprehensive Dark Theme Styles */
+
+/* Global dark theme variables */
+:root {
+  --bg-primary: #0f0f0f;
+  --bg-secondary: #161616;
+  --bg-tertiary: #212121;
+  --text-primary: #f1f1f1;
+  --text-secondary: #9a9a9a;
+  --text-muted: #666;
+  --border-primary: #303030;
+  --border-secondary: #404040;
+  --accent-red: #ff0000;
+  --accent-red-hover: #cc0000;
+}
+
+/* Body and main containers */
+body.dark {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark .app,
+body.dark .app-body,
+body.dark .main-content {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Header dark theme */
+body.dark .header {
+  background: var(--bg-tertiary) !important;
+  border-bottom-color: var(--border-primary) !important;
+}
+
+body.dark .menu-button:hover {
+  background: var(--bg-secondary) !important;
+}
+
+body.dark .logo {
+  color: var(--text-primary) !important;
+}
+
+body.dark .search-container {
+  background: var(--bg-secondary) !important;
+  border-color: var(--border-secondary) !important;
+}
+
+body.dark .search-input {
+  color: var(--text-primary) !important;
+}
+
+body.dark .search-input::placeholder {
+  color: var(--text-muted) !important;
+}
+
+body.dark .search-button {
+  background: var(--bg-tertiary) !important;
+  border-left-color: var(--border-secondary) !important;
+}
+
+body.dark .search-button:hover {
+  background: #4d4d4d !important;
+}
+
+body.dark .user-name {
+  color: var(--text-primary) !important;
+}
+
+body.dark .user-button:hover {
+  background: var(--bg-secondary) !important;
+}
+
+body.dark .user-dropdown {
+  background: var(--bg-tertiary) !important;
+  border-color: var(--border-primary) !important;
+}
+
+body.dark .dropdown-item {
+  color: var(--text-primary) !important;
+}
+
+body.dark .dropdown-item:hover {
+  background: var(--bg-secondary) !important;
+}
+
+/* Sidebar dark theme */
+body.dark .sidebar {
+  background: var(--bg-tertiary) !important;
+  border-right-color: var(--border-primary) !important;
+}
+
+body.dark .sidebar-item {
+  color: var(--text-primary) !important;
+}
+
+body.dark .sidebar-item:hover {
+  background: var(--bg-secondary) !important;
+}
+
+body.dark .sidebar-item.active .sidebar-item-text {
+  color: var(--text-primary) !important;
+}
+
+body.dark .sidebar::-webkit-scrollbar-thumb {
+  background: var(--border-secondary) !important;
+}
+
+body.dark .sidebar::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted) !important;
+}
+
+/* Profile page dark theme */
+body.dark .profile-page {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark .stat-card,
+body.dark .profile-section,
+body.dark .channel-card,
+body.dark .subscription-card,
+body.dark .not-authenticated,
+body.dark .error-container {
+  background: var(--bg-secondary) !important;
+  border-color: var(--border-primary) !important;
+}
+
+body.dark .stat-content h3,
+body.dark .section-title,
+body.dark .detail-value span,
+body.dark .channel-info h3,
+body.dark .subscription-info h3,
+body.dark .setting-info h3,
+body.dark .empty-state h3,
+body.dark .not-authenticated h2 {
+  color: var(--text-primary) !important;
+}
+
+body.dark .stat-content p,
+body.dark .detail-item label,
+body.dark .channel-info p,
+body.dark .channel-description,
+body.dark .subscription-info p,
+body.dark .setting-info p,
+body.dark .empty-state,
+body.dark .error-container p {
+  color: var(--text-secondary) !important;
+}
+
+body.dark .edit-button:hover,
+body.dark .visit-button:hover {
+  background: var(--bg-tertiary) !important;
+}
+
+body.dark .visit-button {
+  background: var(--bg-tertiary) !important;
+  color: var(--text-primary) !important;
+}
+
+body.dark .error-container h2 {
+  color: #ff6b6b !important;
+}
+
+/* Home page dark theme */
+body.dark .home-container {
+  background-color: var(--bg-primary) !important;
+}
+
+body.dark .video-card {
+  background: var(--bg-secondary) !important;
+}
+
+body.dark .video-title {
+  color: var(--text-primary) !important;
+}
+
+body.dark .video-channel,
+body.dark .video-stats {
+  color: var(--text-secondary) !important;
+}
+
+body.dark .load-more-btn {
+  background: var(--accent-red) !important;
+}
+
+body.dark .load-more-btn:hover {
+  background: var(--accent-red-hover) !important;
+}
+
+/* Video modal dark theme */
+body.dark .video-modal-content {
+  background: var(--bg-secondary) !important;
+}
+
+body.dark .video-modal-info {
+  color: var(--text-primary) !important;
+}
+
+body.dark .video-modal-info h2 {
+  color: var(--text-primary) !important;
+}
+
+body.dark .video-modal-stats,
+body.dark .video-modal-channel,
+body.dark .video-description {
+  color: var(--text-secondary) !important;
+}
+
+body.dark .modal-btn {
+  background: var(--bg-tertiary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-primary) !important;
+}
+
+body.dark .modal-btn.subscribe {
+  background: var(--accent-red) !important;
+  color: white !important;
+}
+
+/* Infinite scroll status */
+body.dark .infinite-scroll-status p {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white !important;
+}
+
+/* Loading spinner dark theme */
+body.dark .loading-spinner {
+  border-color: var(--bg-secondary) !important;
+  border-top-color: var(--accent-red) !important;
+}
+
+/* Responsive dark theme for mobile */
+@media (max-width: 768px) {
+  body.dark .sidebar {
+    background: var(--bg-tertiary) !important;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3) !important;
+  }
+}

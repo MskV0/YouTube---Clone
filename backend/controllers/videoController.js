@@ -262,6 +262,14 @@ export const likeVideo = async (req, res) => {
     const { id } = req.params;
     const { action } = req.body; // 'like' or 'dislike'
 
+    // Check if user is authenticated
+    if (!req.user) {
+      return res.status(401).json({
+        success: false,
+        message: 'Authentication required'
+      });
+    }
+
     const video = await Video.findById(id);
     if (!video) {
       return res.status(404).json({
@@ -270,10 +278,19 @@ export const likeVideo = async (req, res) => {
       });
     }
 
+    // Initialize likes/dislikes if they don't exist
+    if (typeof video.likes !== 'number') video.likes = 0;
+    if (typeof video.dislikes !== 'number') video.dislikes = 0;
+
     if (action === 'like') {
       video.likes += 1;
     } else if (action === 'dislike') {
       video.dislikes += 1;
+    } else {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid action. Use "like" or "dislike"'
+      });
     }
 
     await video.save();

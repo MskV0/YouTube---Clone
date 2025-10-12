@@ -6,7 +6,10 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "seed": "node scripts/seedData.js"
+    "seed": "node scripts/seedData.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "echo \"Linting not configured\"",
+    "build": "echo \"No build step required for Node.js\""
   },
   "keywords": [],
   "author": "",
@@ -23,6 +26,7 @@
     "multer": "^2.0.2"
   },
   "devDependencies": {
+    "axios": "^1.12.2",
     "nodemon": "^3.1.10"
   }
 }

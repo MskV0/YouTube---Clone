@@ -9,6 +9,12 @@
   position: sticky;
   top: 0;
   z-index: 100;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark .header {
+  background: #212121;
+  border-bottom-color: #303030;
 }
 
 .header-left {
@@ -32,9 +38,30 @@
   background: #f5f5f5;
 }
 
+body.dark .menu-button:hover {
+  background: #3d3d3d;
+}
+
 .logo {
   text-decoration: none;
   color: #000;
+  transition: color 0.3s ease;
+}
+
+body.dark .logo {
+  color: #f1f1f1;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
 }
 
 .logo-text {
@@ -60,6 +87,12 @@
   border-radius: 40px;
   overflow: hidden;
   background: #fff;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark .search-container {
+  background: #3d3d3d;
+  border-color: #555;
 }
 
 .search-input {
@@ -69,10 +102,21 @@
   padding: 12px 16px;
   font-size: 16px;
   background: transparent;
+  color: #000;
+  transition: color 0.3s ease;
+}
+
+body.dark .search-input {
+  color: #f1f1f1;
 }
 
 .search-input::placeholder {
   color: #999;
+  transition: color 0.3s ease;
+}
+
+body.dark .search-input::placeholder {
+  color: #666;
 }
 
 .search-button {
@@ -84,10 +128,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark .search-button {
+  background: #4d4d4d;
+  border-left-color: #555;
 }
 
 .search-button:hover {
   background: #e8e8e8;
+}
+
+body.dark .search-button:hover {
+  background: #5d5d5d;
 }
 
 .header-right {
@@ -134,6 +188,10 @@
   background: #f5f5f5;
 }
 
+body.dark .user-button:hover {
+  background: #3d3d3d;
+}
+
 .user-avatar {
   width: 32px;
   height: 32px;
@@ -145,6 +203,11 @@
   font-size: 14px;
   font-weight: 500;
   color: #000;
+  transition: color 0.3s ease;
+}
+
+body.dark .user-name {
+  color: #f1f1f1;
 }
 
 .user-dropdown {
@@ -158,6 +221,62 @@
   min-width: 200px;
   z-index: 1000;
   margin-top: 4px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body.dark .user-dropdown {
+  background: #212121;
+  border-color: #303030;
+}
+
+/* Glow button shared style */
+.glow-btn {
+  background: transparent;
+  border: none;
+  padding: 8px 12px;
+  margin: 0 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: box-shadow 0.25s ease, transform 0.15s ease;
+  color: var(--text, #000);
+}
+
+.glow-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* theme specific glows */
+body.dark .glow-btn:hover {
+  box-shadow: 0 10px 36px rgba(255,255,255,0.06), 0 0 18px var(--glow-2, rgba(173,216,230,0.08));
+}
+
+body.light .glow-btn:hover {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12), 0 0 14px var(--glow-1, rgba(60,60,90,0.06));
+}
+
+.header-theme-btn {
+  font-size: 18px;
+}
+
+.header-auth-btn,
+.header-profile-btn {
+  text-decoration: none;
+  color: var(--text, #000);
+  padding: 8px 12px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.header-profile-btn {
+  background: #ff0000;
+  color: white;
+}
+
+.header-profile-btn:hover {
+  background: #cc0000;
 }
 
 .dropdown-item {
@@ -173,7 +292,11 @@
   width: 100%;
   text-align: left;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.2s, color 0.3s ease;
+}
+
+body.dark .dropdown-item {
+  color: #f1f1f1;
 }
 
 .dropdown-item:hover {

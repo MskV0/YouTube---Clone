@@ -43,7 +43,7 @@ const VideoCard = ({ video }) => {
       </Link>
 
       <div className="video-info">
-        <Link to={`/channel/${video.channelId._id}`} className="channel-link">
+  <Link to={`/channel/${video.channelId?._id || video.channelId}`} className="channel-link">
           <img
             src={video.uploader?.avatar || 'https://ui-avatars.com/api/?name=User&background=4285f4&color=ffffff&size=40'}
             alt={video.channelId?.channelName}
@@ -58,8 +58,8 @@ const VideoCard = ({ video }) => {
             </h3>
           </Link>
 
-          <Link to={`/channel/${video.channelId._id}`} className="channel-name-link">
-            <p className="channel-name">{video.channelId?.channelName}</p>
+          <Link to={`/channel/${video.channelId?._id || video.channelId}`} className="channel-name-link">
+            <p className="channel-name">{video.channelId?.channelName || video.channelId}</p>
           </Link>
 
           <div className="video-stats">

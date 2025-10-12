@@ -12,7 +12,6 @@ import {
   Settings
 } from 'lucide-react';
 import VideoCard from '../components/VideoCard';
-import LoadingSpinner from '../components/LoadingSpinner';
 import './Channel.css';
 
 const Channel = () => {
@@ -25,6 +24,8 @@ const Channel = () => {
   const [showCreateChannel, setShowCreateChannel] = useState(false);
   const [showUploadVideo, setShowUploadVideo] = useState(false);
   const [editingVideo, setEditingVideo] = useState(null);
+  const [isSubscribed, setIsSubscribed] = useState(false);
+  const [subscribing, setSubscribing] = useState(false);
 
   // Form states
   const [channelForm, setChannelForm] = useState({
@@ -56,6 +57,14 @@ const Channel = () => {
       const { channel: channelData, videos: channelVideos } = response.data.data;
       setChannel(channelData);
       setVideos(channelVideos);
+      
+      // Check if user is subscribed to this channel
+      if (isAuthenticated && user?.subscribedChannels) {
+        const subscribed = user.subscribedChannels.some(
+          subChannel => subChannel._id === channelData._id || subChannel === channelData._id
+        );
+        setIsSubscribed(subscribed);
+      }
     } catch (err) {
       setError('Failed to load channel');
       console.error('Error fetching channel:', err);
@@ -144,6 +153,49 @@ const Channel = () => {
     }
   };
 
+  const handleSubscribe = async () => {
+    if (!isAuthenticated) {
+      alert('Please sign in to subscribe to channels');
+      return;
+    }
+
+    if (isOwner) {
+      alert('You cannot subscribe to your own channel');
+      return;
+    }
+
+    try {
+      setSubscribing(true);
+      console.log('Channel ID before subscribe:', channel._id, typeof channel._id);
+      // Ensure we have a valid string ID
+      const channelIdStr = typeof channel._id === 'object' ? channel._id._id || channel._id.id : channel._id;
+      console.log('Channel ID string:', channelIdStr);
+      const response = await channelsAPI.subscribeToChannel(channelIdStr);
+      const { subscribers } = response.data.data;
+      
+      setChannel(prev => ({
+        ...prev,
+        subscribers: typeof subscribers === 'number' ? subscribers : prev.subscribers + 1
+      }));
+      
+      setIsSubscribed(true);
+      
+      // Update user context
+      const { authAPI } = await import('../utils/api');
+      const profileResp = await authAPI.getProfile();
+      const freshUser = profileResp.data?.data?.user;
+      if (freshUser) {
+        const { updateUser } = useAuth();
+        updateUser(freshUser);
+      }
+    } catch (err) {
+      console.error('Error subscribing to channel:', err);
+      alert('Failed to subscribe to channel');
+    } finally {
+      setSubscribing(false);
+    }
+  };
+
   const formatNumber = (num) => {
     if (num >= 1000000) {
       return (num / 1000000).toFixed(1) + 'M';
@@ -153,9 +205,9 @@ const Channel = () => {
     return num.toString();
   };
 
-  if (loading) {
-    return <LoadingSpinner message="Loading channel..." />;
-  }
+  // if (loading) {
+  //   return <LoadingSpinner message="Loading channel..." />;
+  // }
 
   if (error) {
     return (
@@ -253,21 +305,31 @@ const Channel = () => {
             </div>
           </div>
           
-          {isOwner && (
-            <div className="channel-actions">
+          <div className="channel-actions">
+            {isOwner ? (
+              <>
+                <button
+                  onClick={() => setShowUploadVideo(true)}
+                  className="action-button upload"
+                >
+                  <Upload size={16} />
+                  Upload Video
+                </button>
+                <button className="action-button settings">
+                  <Settings size={16} />
+                  Settings
+                </button>
+              </>
+            ) : (
               <button
-                onClick={() => setShowUploadVideo(true)}
-                className="action-button upload"
+                onClick={handleSubscribe}
+                disabled={subscribing || isSubscribed}
+                className={`action-button subscribe ${isSubscribed ? 'subscribed' : ''}`}
               >
-                <Upload size={16} />
-                Upload Video
+                {subscribing ? 'Subscribing...' : isSubscribed ? 'Subscribed' : 'Subscribe'}
               </button>
-              <button className="action-button settings">
-                <Settings size={16} />
-                Settings
-              </button>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
 

@@ -98,6 +98,30 @@
   background: #cc0000;
 }
 
+.action-button.subscribe {
+  background: #ff0000;
+  color: white;
+  border-color: #ff0000;
+}
+
+.action-button.subscribe:hover:not(:disabled) {
+  background: #cc0000;
+}
+
+.action-button.subscribe.subscribed {
+  background: #606060;
+  border-color: #606060;
+}
+
+.action-button.subscribe.subscribed:hover {
+  background: #404040;
+}
+
+.action-button.subscribe:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .channel-content {
   background: #fff;
   border-radius: 12px;
